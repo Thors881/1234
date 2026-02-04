@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+  background: linear-gradient(135deg, #ffd6e8, #ff9acb);
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 35px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cat {
+  font-size: 55px;
+  margin-bottom: 10px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 22px;
+}
+
+p {
+  color: #555;
+  font-size: 15px;
+}
+
+.buttons {
+  margin-top: 25px;
+  position: relative;
+  height: 140px;
+}
+
+button {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  position: absolute;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+  left: 40px;
+}
+
+#noBtn {
+  background: #f2f2f2;
+  right: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="cat">🐱</div>
+
+  <h1>Be my Valentine,<br> Anungoo? 💘</h1>
+
+  <p>
+    Out of everyone in the world,  
+    my heart keeps choosing you 💞
+  </p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="runAway(this)">Yes 💖</button>
+    <button id="noBtn" onclick="runAway(this)">No 😼</button>
+  </div>
+
+  <h2 id="result" style="color:#ff4d88; margin-top:12px;"></h2>
+</div>
+
+<script>
+let clickCount = 0;
+
+function runAway(btn) {
+  clickCount++;
+
+  let x = Math.random() * 230;
+  let y = Math.random() * 100;
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  if (clickCount >= 4) {
+    document.getElementById("result").innerHTML = "HAHA DARJ CHADHGU BSN TUL BOLILOO😂";
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
